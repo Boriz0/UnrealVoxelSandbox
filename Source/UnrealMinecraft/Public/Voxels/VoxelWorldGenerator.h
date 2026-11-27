@@ -10,7 +10,9 @@ class UNREALMINECRAFT_API FVoxelWorldGenerator
 {
 public:
 	static constexpr int32 Version = 1;
+	/** Derive a repeatable noise offset from the world seed so adjacent chunks sample the same terrain. */
 	explicit FVoxelWorldGenerator(int32 WorldSeed);
+	/** Return the highest naturally solid voxel Z in the given world-space voxel column. */
 	int32 GetSurfaceHeight(int64 WorldX, int64 WorldY) const;
 	// Heights are measured in voxels; NoiseScale is noise units per voxel.
 	static constexpr int32 BaseTerrainHeight = 32;

@@ -15,11 +15,13 @@ struct FVoxelInventory
 	UPROPERTY() int32 Counts[3] = {};
 	UPROPERTY() int32 SelectedSlot = 0;
 
+	/** Map a permanent voxel type ID to its hotbar slot, returning INDEX_NONE for an unsupported type. */
 	int32 SlotForType(uint8 Type) const
 	{
 		return MakeArrayView(Types).Find(Type);
 	}
 
+	/** Check that the selected slot exists and every item count is nonnegative before accepting inventory data. */
 	bool IsValid() const
 	{
 		return SelectedSlot >= 0 && SelectedSlot < SlotCount

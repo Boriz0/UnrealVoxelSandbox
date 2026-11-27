@@ -8,6 +8,7 @@ struct FVoxelCatalogSnapshot
 {
 	TArray<FLinearColor> Tints;
 	TArray<TPair<int32, uint8>> HeightBands;
+	/** Return the solid block ID for world voxel height Z, extending the lowest band downward. */
 	uint8 SolidAtHeight(int64 Z) const;
 };
 
@@ -26,9 +27,12 @@ public:
 
 	/** Shared default for newly placed chunk and manager actors. Constructor use only. */
 	static UVoxelCatalog* ConstructorDefault();
+	/** Return the registered block's class defaults, or nullptr for an unregistered ID. */
 	const UVoxelDefinition* Find(uint8 Id) const;
+	/** Validate the catalog on the game thread and copy tints and height bands for workers. On failure, set Error and return nullptr. */
 	TSharedPtr<const FVoxelCatalogSnapshot> BuildSnapshot(FString& Error) const;
 #if WITH_EDITOR
+	/** Report invalid block registrations or terrain bands through Unreal's editor asset validation. */
 	virtual EDataValidationResult IsDataValid(FDataValidationContext& Context) const override;
 #endif
 };

@@ -7,10 +7,15 @@ class FVoxelChunkData;
 /** Six one-voxel occupancy planes. Unset planes represent the exterior of the world. */
 struct FVoxelBorders
 {
+	/** Return the neighbor's local layer that touches this chunk on the specified side. */
 	static int32 TouchingLayer(int32 Sign);
+	/** Map the two coordinates along a border plane to its occupancy bit index. */
 	static int32 PlaneIndex(int32 Axis, FIntVector Local);
+	/** Reset the specified border plane to all air and return it for filling. */
 	TBitArray<>& InitFace(int32 Axis, int32 Sign);
+	/** Copy solid occupancy from the touching layer of a loaded neighbor. */
 	void Capture(int32 Axis, int32 Sign, const FVoxelChunkData& Neighbor);
+	/** Test occupancy just across the specified face, treating an unset border as air. */
 	bool IsSolid(FIntVector Outside, int32 Axis, int32 Sign) const;
 
 private:

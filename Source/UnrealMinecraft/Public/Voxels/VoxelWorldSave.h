@@ -22,9 +22,13 @@ public:
 	UPROPERTY() TMap<FIntVector, uint8> Edits;
 	UPROPERTY() FVoxelInventory Inventory;
 
+	/** Check whether either checkpoint slot exists, including an unreadable or incompatible save. */
 	static bool Exists();
+	/** Return the newest compatible checkpoint with a valid checksum. If requested, report its slot or INDEX_NONE when none loads. */
 	static UVoxelWorldSave* LoadLatest(int32* OutSlot = nullptr);
+	/** Write the next checkpoint to the alternate slot and verify its bytes by reading them back. */
 	bool Commit();
 private:
+	/** Check save and generator versions, checkpoint sequence, player transform, view rotation and inventory. */
 	bool IsCompatible() const;
 };

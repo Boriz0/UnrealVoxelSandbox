@@ -24,7 +24,7 @@ public:
 	static bool IsValidCoordinate(const FIntVector& Coordinates);
 
 private:
-	/** Call only after validating Coordinates. */
+	/** Flatten validated local coordinates to an X-major index in the voxel array. */
 	static int32 GetIndex(const FIntVector& Coordinates);
 
 	TArray<uint8> Voxels;
